@@ -24,7 +24,8 @@
   },
   "scripts": {
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun test && bun run typecheck"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=0.67.6"
