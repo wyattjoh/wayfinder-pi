@@ -15,6 +15,15 @@ Pi extension displaying the Wayfinder router decision. See
 - No em dashes anywhere, including comments and UI strings.
 - `parse.ts` and `format.ts` must stay free of runtime Pi imports so `bun test` can run them standalone.
 
+## Local dev
+
+Symlink into Pi's extension directory for auto-discovery:
+
+    ln -sf "$(pwd)/src/index.ts" ~/.pi/agent/extensions/wayfinder.ts
+
+After any code change, use `/reload` in Pi to reload the extension without
+restarting the session.
+
 ## Commands
 
 - `bun test` - run unit tests.
