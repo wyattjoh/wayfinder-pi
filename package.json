@@ -1,0 +1,20 @@
+{
+  "name": "wayfinder-pi",
+  "version": "0.1.0",
+  "description": "Pi extension that shows the Wayfinder router's model decision after each routed turn",
+  "type": "module",
+  "license": "MIT",
+  "author": "Wyatt Johnson",
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
