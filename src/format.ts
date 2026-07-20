@@ -10,16 +10,17 @@ function model(name: string): string {
 /**
  * Format a score to two decimals, matching the gateway header precision.
  */
-function score(value: number): string {
+function formatScore(value: number): string {
   return value.toFixed(2);
 }
 
 /**
- * Collect the parenthesized flag tags appended to a normal footer line, in a
- * stable precedence: offline, cached, decision-only. `cached` is included only
- * when `includeCached` is true and the cache outcome is a hit.
+ * Collect the parenthesized flag tags present on a decision, in a stable
+ * precedence: offline, cached, decision-only. Used by every branch in
+ * {@link formatLine}; each branch filters out whichever tags are already
+ * encoded in its own arrow/label before appending the rest.
  */
-function normalTags(decision: Decision): string[] {
+function flagTags(decision: Decision): string[] {
   const out: string[] = [];
   if (decision.offline) out.push("offline");
   if (decision.cache === "hit") out.push("cached");
@@ -48,19 +49,20 @@ export function formatLine(decision: Decision): string {
   const substituted = decision.servedBy !== decision.chose;
 
   if (substituted && decision.failover) {
-    // Extra tags after (failover), minus offline which is not shown here.
-    const extra = suffix(normalTags(decision).filter((t) => t !== "offline" && t !== "cached"));
+    // Extra tags after (failover): a cache hit is mutually exclusive with a
+    // live failover, so only `cached` is excluded; offline may co-occur.
+    const extra = suffix(flagTags(decision).filter((t) => t !== "cached"));
     return `wf  ${model(decision.chose)} → ${model(decision.servedBy)}  (failover)${extra}`;
   }
 
   if (substituted) {
     // Offline reroute: mode -> served. offline is encoded in the label already.
-    const extra = suffix(normalTags(decision).filter((t) => t !== "offline" && t !== "cached"));
+    const extra = suffix(flagTags(decision).filter((t) => t !== "offline" && t !== "cached"));
     return `wf  ${decision.mode} → ${model(decision.servedBy)}  (offline)${extra}`;
   }
 
-  const scorePart = decision.score !== undefined ? ` · ${score(decision.score)}` : "";
-  return `wf  ${decision.mode} → ${model(decision.chose)}${scorePart}${suffix(normalTags(decision))}`;
+  const scorePart = decision.score !== undefined ? ` · ${formatScore(decision.score)}` : "";
+  return `wf  ${decision.mode} → ${model(decision.chose)}${scorePart}${suffix(flagTags(decision))}`;
 }
 
 /**
@@ -82,7 +84,7 @@ export function formatDetail(decision: Decision): string[] {
     `mode:        ${decision.mode}`,
     `chose:       ${model(decision.chose)}`,
     `served by:   ${model(decision.servedBy)}`,
-    `score:       ${decision.score !== undefined ? score(decision.score) : "(n/a)"}`,
+    `score:       ${decision.score !== undefined ? formatScore(decision.score) : "(n/a)"}`,
     `request-id:  ${decision.requestId ?? "(n/a)"}`,
     `flags:       ${flags.length > 0 ? flags.join(", ") : "(none)"}`,
   ];

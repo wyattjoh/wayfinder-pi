@@ -45,6 +45,24 @@ test("offline reroute shows mode to served", () => {
   );
 });
 
+test("failover also shows offline as a co-occurring tag", () => {
+  expect(formatLine(decision({ servedBy: "llama-local", failover: true, offline: true }))).toBe(
+    "wf  gpt-4o → llama-local  (failover) (offline)",
+  );
+});
+
+test("failover also shows decision-only as a co-occurring tag", () => {
+  expect(formatLine(decision({ servedBy: "llama-local", failover: true, decisionOnly: true }))).toBe(
+    "wf  gpt-4o → llama-local  (failover) (decision-only)",
+  );
+});
+
+test("offline reroute also shows decision-only as a co-occurring tag", () => {
+  expect(formatLine(decision({ servedBy: "llama-local", offline: true, decisionOnly: true }))).toBe(
+    "wf  scored → llama-local  (offline) (decision-only)",
+  );
+});
+
 test("empty model renders as a question mark", () => {
   expect(formatLine(decision({ chose: "", servedBy: "" }))).toBe("wf  scored → ? · 0.42");
 });
