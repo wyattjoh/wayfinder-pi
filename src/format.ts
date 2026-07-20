@@ -56,7 +56,9 @@ export function formatLine(decision: Decision): string {
   }
 
   if (substituted) {
-    // Offline reroute: mode -> served. offline is encoded in the label already.
+    // Offline reroute: mode -> served. offline is encoded in the label already;
+    // cached is excluded because a cache hit does not co-occur with a live
+    // reroute (mirroring the failover branch above).
     const extra = suffix(flagTags(decision).filter((t) => t !== "offline" && t !== "cached"));
     return `wf  ${decision.mode} → ${model(decision.servedBy)}  (offline)${extra}`;
   }

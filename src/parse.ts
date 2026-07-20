@@ -92,7 +92,7 @@ function flag(headers: HeaderMap, name: string): boolean {
   const value = get(headers, name);
   if (value === undefined) return false;
   const normalized = value.trim().toLowerCase();
-  return normalized !== "false" && normalized !== "0";
+  return normalized !== "" && normalized !== "false" && normalized !== "0";
 }
 
 /**
@@ -114,7 +114,7 @@ export function parseDecision(headers: HeaderMap): Decision | null {
   const servedBy = get(headers, `${PREFIX}served-by`) ?? chose;
 
   const scoreRaw = get(headers, `${PREFIX}score`);
-  const scoreNum = scoreRaw === undefined ? Number.NaN : Number.parseFloat(scoreRaw);
+  const scoreNum = scoreRaw === undefined || scoreRaw.trim() === "" ? Number.NaN : Number(scoreRaw);
   const score = Number.isFinite(scoreNum) ? scoreNum : undefined;
 
   const cacheRaw = get(headers, `${PREFIX}cache`)?.trim().toLowerCase();

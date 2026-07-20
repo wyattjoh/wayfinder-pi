@@ -93,3 +93,29 @@ test("reads cache hit", () => {
   });
   expect(d?.cache).toBe("hit");
 });
+
+test("parses the threshold-override mode", () => {
+  const d = parseDecision({
+    "x-wayfinder-router-mode": "threshold-override",
+    "x-wayfinder-router-model": "gpt-4o",
+  });
+  expect(d?.mode).toBe("threshold-override");
+});
+
+test("score with trailing garbage is undefined", () => {
+  const d = parseDecision({
+    "x-wayfinder-router-mode": "scored",
+    "x-wayfinder-router-model": "m",
+    "x-wayfinder-router-score": "0.42abc",
+  });
+  expect(d?.score).toBeUndefined();
+});
+
+test("a present but empty flag header is false", () => {
+  const d = parseDecision({
+    "x-wayfinder-router-mode": "scored",
+    "x-wayfinder-router-model": "m",
+    "x-wayfinder-router-offline": "",
+  });
+  expect(d?.offline).toBe(false);
+});

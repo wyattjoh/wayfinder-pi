@@ -5,7 +5,7 @@ A [Pi](https://pi.dev/) extension that shows which model the
 after each routed turn.
 
 - A compact footer status line updates after every routed response, for example
-  `wf  scored -> gpt-4o . 0.42`.
+  `wf  scored → gpt-4o · 0.42`.
 - `/wf` prints the full last decision (mode, chose, served-by, score, request-id, flags).
 
 ## How it works
