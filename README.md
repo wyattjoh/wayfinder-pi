@@ -40,7 +40,7 @@ pi install git:github.com/wyattjoh/wayfinder-pi@v0.1.0 -l
 Once published to npm, install the same release with:
 
 ```sh
-pi install npm:wayfinder-pi@0.1.0
+pi install npm:@wyattjoh/wayfinder-pi@0.1.0
 ```
 
 ### From a local checkout
