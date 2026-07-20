@@ -135,7 +135,7 @@ Multi-line output for the `/wf` command, one field per line, from the already-ca
 extra HTTP calls):
 
 ```
-wayfinder — last decision
+wayfinder - last decision
 mode:        {mode}
 chose:       {chose}
 served by:   {servedBy}
@@ -169,7 +169,7 @@ export default function (pi: ExtensionAPI) {
   pi.registerCommand("wf", {
     description: "Show the last Wayfinder routing decision",
     handler: async (_args, ctx) => {
-      const lines = last ? formatDetail(last) : ["wayfinder — no routed response yet"];
+      const lines = last ? formatDetail(last) : ["wayfinder - no routed response yet"];
       ctx.ui.notify(lines.join("\n"), "info");
     },
   });
